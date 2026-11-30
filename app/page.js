@@ -2,6 +2,7 @@ import MenuCard from "@/component/MenuCard";
 import menu from "@/data/menu";
 import Section from "@/component/section";
 import StampCard from '@/component/StampCard'
+import MenuBoardNoSSR from '@/component/MenuBoardNoSSR';
 import MenuBoard from "@/component/MenuBoard";
 
 const categoies = [
@@ -20,10 +21,10 @@ export default function Home() {
       <h1 style={{fontSize:'100px'}}>커피 마시지마</h1>
       <p>전체 메뉴 : {menu.length}개 | 메뉴 가능 : {available.length}개</p>
       <StampCard />
-      <MenuBoard menus={menu}></MenuBoard>
+      <MenuBoardNoSSR menus={menu}></MenuBoardNoSSR>
       {newMenu.length > 0 && (
         <p className="notice">
-          인기 메유 : {newMenu.map((menu)=> menu.name).join(', ')}
+          인기 메뉴 : {newMenu.map((menu)=> menu.name).join(', ')}
         </p>
       )}
 

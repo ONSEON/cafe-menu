@@ -4,6 +4,7 @@ import LikeButton from '@/component/LikeButton';
 export default function MenuCard({ emoji='🔞',name,price,desc,
     isNew = false,
     soldOut = false,
+    onAdd,
 }) {    
     return(
         <div className={soldOut ? 'card soldout' : 'card'}>
@@ -17,7 +18,7 @@ export default function MenuCard({ emoji='🔞',name,price,desc,
             )}
             <p className="desc">{desc}</p>
             <p className="card-action">
-                <OrderButton name={name} soldOut={soldOut}></OrderButton>
+                <OrderButton  soldOut={soldOut} onOrder={onAdd}></OrderButton>
                 <LikeButton />
             </p>
         </div>
