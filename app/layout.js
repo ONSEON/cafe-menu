@@ -1,14 +1,21 @@
-import "./globals.css";
+import './globals.css';
+import Header from '@/component/header';
 
 export const metadata = {
-  title: "루나 카페 메뉴판",
-  description: "루나 카페의 메뉴 및 가격 안내",
+  title: {
+    default: '루나 카페 메뉴판',
+    template: '%s | 루나 카페',      
+  },
+  description: '직접 로스팅한 원두로 내리는 동네 카페, 루나 카페의 메뉴판입니다.',
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="ko">
-      <body>{children}</body>
+      <body>
+        <Header />
+        {children}
+      </body>
     </html>
   );
 }

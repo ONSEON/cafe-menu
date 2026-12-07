@@ -4,6 +4,7 @@ import Section from "@/component/section";
 import StampCard from '@/component/StampCard'
 import MenuBoardNoSSR from '@/component/MenuBoardNoSSR';
 import MenuBoard from "@/component/MenuBoard";
+import { getMenus } from '@/lib/menus';
 
 const categoies = [
   { key: 'all', label: '전체' },
@@ -12,13 +13,14 @@ const categoies = [
   { key: 'dessert', label: '🍰 디저트' },
 ]
 
-export default function Home() {
+export default async function Home() {
+  const menus = await getMenus(); 
   const available = menu.filter((menu)=> !menu.soldOut);
   const newMenu = menu.filter((menu)=> menu.isNew);
   
   return (
     <main>
-      <h1 style={{fontSize:'100px'}}>커피 마시지마</h1>
+      <h1>이거나 드셔</h1>
       <p>전체 메뉴 : {menu.length}개 | 메뉴 가능 : {available.length}개</p>
       <StampCard />
       <MenuBoardNoSSR menus={menu}></MenuBoardNoSSR>
